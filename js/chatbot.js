@@ -182,8 +182,8 @@
     if (state.open && !phone) open(false);
     else if (!state.seen) setTimeout(() => {
       if (state.seen) return;
-      if (!phone) return open(false);
-      // on a phone the open chat would cover the page, so a small bubble invites instead
+      if (!phone && !document.querySelector(".sec-1-home-4-wrap")) return open(false);
+      // on a phone, and over the homepage hero, the open chat would cover the page, so a small bubble invites instead
       teaser.querySelector(".chatbot-teaser-text").textContent = T.teaser;
       teaser.hidden = false;
     }, 5000);
