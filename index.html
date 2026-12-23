@@ -29,9 +29,10 @@
     <link rel="shortcut icon" href="images/favicon.ico">
     <link rel="apple-touch-icon" href="images/optimacoretech-logo.png">
     <!-- hero background is set by JS from data-background, so fetch it early -->
-    <link rel="preload" as="image" href="assets/imgs/pages/bg-img-4.webp" fetchpriority="high">
+    <link rel="preload" as="image" href="assets/imgs/pages/bg-img-4-phone.webp" media="(max-width: 767px)" fetchpriority="high">
+    <link rel="preload" as="image" href="assets/imgs/pages/bg-img-4.webp" media="(min-width: 768px)" fetchpriority="high">
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/dm-sans-latin.woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/css/site.min.css?v=91285298">
+    <link rel="stylesheet" href="/assets/css/site.min.css?v=ba85a0ed">
   <script>function initApollo(){var n=Math.random().toString(36).substring(7),o=document.createElement("script");
   o.src="https://assets.apollo.io/micro/website-tracker/tracker.iife.js?nocache="+n,o.async=!0,o.defer=!0,
           o.onload=function(){window.trackingFunctions.onLoad({appId:"685d1a9a99a403000dbbd19d"})},
