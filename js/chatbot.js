@@ -41,7 +41,7 @@
     if (!button || !win || !log || !input) return;
 
     const pageLang = document.documentElement.lang.slice(0, 2), browserLang = navigator.language || "en";
-    const lang = pageLang === "nl" ? "nl" : TEXT[browserLang.slice(0, 2)] ? browserLang.slice(0, 2) : "en";
+    const lang = pageLang !== "en" && TEXT[pageLang] ? pageLang : TEXT[browserLang.slice(0, 2)] ? browserLang.slice(0, 2) : "en";
     const T = TEXT[lang];
     input.placeholder = T.placeholder;
     $(".chatbot-note").textContent = T.note;
@@ -109,7 +109,7 @@
       let reply = "";
       try {
         const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, signal: ctl.signal,
-          body: JSON.stringify({ chat_id: state.id, message: text, page: location.pathname, lang: pageLang === "nl" ? "nl-BE" : browserLang }) });
+          body: JSON.stringify({ chat_id: state.id, message: text, page: location.pathname, lang: { nl: "nl-BE", fr: "fr-BE" }[pageLang] || browserLang }) });
         const data = await r.json();
         if (data.chat_id) state.id = data.chat_id;
         reply = data.reply || "";
