@@ -97,7 +97,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,100..1000&display=swap">
-    <link rel="stylesheet" href="/assets/css/site.min.css?v=173b7717">
+    <link rel="stylesheet" href="/assets/css/site.min.css?v=62fcdea0">
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -362,54 +362,48 @@
 </head>
 <body class="at-magic-cursor bg-neutral-50">
 <div class="chatbot-container">
-  <div class="chatbot-button">
-    <i class="fas fa-robot"></i>
-    <div class="chatbot-notification">1</div>
+  <div class="chatbot-teaser" hidden>
+    <button type="button" class="chatbot-teaser-text"></button>
+    <button type="button" class="chatbot-teaser-close" aria-label="Close"><i class="fas fa-times"></i></button>
   </div>
 
-  <div class="chatbot-window">
+  <button type="button" class="chatbot-button" aria-label="Chat with Safira, our AI assistant" aria-expanded="false" aria-controls="chatbot-window">
+    <i class="fas fa-robot"></i>
+    <span class="chatbot-notification" aria-hidden="true">1</span>
+  </button>
+
+  <div class="chatbot-window" id="chatbot-window" role="dialog" aria-label="Safira, AI assistant">
     <div class="chatbot-header">
       <div class="chatbot-header-info">
         <div class="chatbot-avatar">
-          <img loading="lazy" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPGNpcmNsZSBjeD0iNTAiIGN5PSI1MCIgcj0iNDUiIGZpbGw9IiM2ZThlZmIiLz4KICA8cGF0aCBkPSJNMzAgNDBIMzVWMzVINDBWNDBINDBWNDVIMzVWNTBIMzBWNDVIMjVWNDBIMzBaIiBmaWxsPSJ3aGl0ZSIvPgogIDxwYXRoIGQ9Ik02NSA0MEg3MFY0NUg3NVY1MEg3MFY1NUg2NVY1MEg2MFY0NUg2NVY0MFoiIGZpbGw9IndoaXRlIi8+CiAgPGNpcmNsZSBjeD0iNTAiIGN5PSI3MCIgcj0iMTAiIGZpbGw9IndoaXRlIi8+Cjwvc3ZnPg==" alt="Safira AI">
+          <img loading="lazy" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPGNpcmNsZSBjeD0iNTAiIGN5PSI1MCIgcj0iNDUiIGZpbGw9IiM2ZThlZmIiLz4KICA8cGF0aCBkPSJNMzAgNDBIMzVWMzVINDBWNDBINDBWNDVIMzVWNTBIMzBWNDVIMjVWNDBIMzBaIiBmaWxsPSJ3aGl0ZSIvPgogIDxwYXRoIGQ9Ik02NSA0MEg3MFY0NUg3NVY1MEg3MFY1NUg2NVY1MEg2MFY0NUg2NVY0MFoiIGZpbGw9IndoaXRlIi8+CiAgPGNpcmNsZSBjeD0iNTAiIGN5PSI3MCIgcj0iMTAiIGZpbGw9IndoaXRlIi8+Cjwvc3ZnPg==" alt="">
         </div>
         <div>
-          <div class="chatbot-title">Safira AI <div class="online-indicator"></div></div>
-          <div class="chatbot-subtitle">Digital Assistant • Online</div>
+          <div class="chatbot-title">Safira <div class="online-indicator"></div></div>
+          <div class="chatbot-subtitle">AI assistant, OptimaCoreTech</div>
         </div>
       </div>
-      <button class="chatbot-close">
+      <button type="button" class="chatbot-close" aria-label="Close chat">
         <i class="fas fa-times"></i>
       </button>
     </div>
 
-    <div class="chatbot-body" id="chatbot-messages">
-      <div class="message bot-message">
-        Hi there! 👋 I'm Safira, your AI assistant from OptimaCoreTech. How can I help you today?
-        <div class="message-time">Just now</div>
-      </div>
-      <div class="message bot-message">
-        Before we begin, may I know your name?
-        <div class="message-time">Just now</div>
-      </div>
-    </div>
+    <div class="chatbot-body" id="chatbot-messages" role="log" aria-live="polite"></div>
 
-    <div class="voice-feedback" id="voice-feedback">
-      Listening... Speak now
-    </div>
+    <div class="voice-feedback" id="voice-feedback"></div>
 
     <div class="chatbot-input-area">
-      <input type="text" class="chatbot-input" placeholder="Type your message..." id="chatbot-input">
-      <button class="voice-input" id="voice-input">
+      <input type="text" class="chatbot-input" placeholder="Type your message..." aria-label="Type your message..." id="chatbot-input" maxlength="1200" autocomplete="off" enterkeyhint="send">
+      <button type="button" class="voice-input" id="voice-input" aria-label="Speak">
         <i class="fas fa-microphone"></i>
       </button>
-      <button class="chatbot-send" id="chatbot-send">
+      <button type="button" class="chatbot-send" id="chatbot-send" aria-label="Send">
         <i class="fas fa-paper-plane"></i>
       </button>
     </div>
+    <div class="chatbot-note"></div>
   </div>
 </div>
-
 
 
     <!--search-form-start -->
@@ -759,18 +753,98 @@
                         <div class="row g-4 pt-70">
                             <div class="col-lg-8 col-12">
                                 <div class="alt-portfolio-item mb-30 at-hover-item">
-                                    <a href="/blog/how-to-choose-a-web-design-agency-in-antwerp.html" class="alt-portfolio-thumb mb-15 rounded-4 p-relative fix d-block">
-                                        <img class="w-100 scale-img-from-to oct-feature-img" data-value-1="1.5" data-value-2="1" src="/images/mockups/real-estate-horizon.webp" alt="">
+                                    <a href="/blog/whatsapp-business-app-api-or-ai-agent.html" class="alt-portfolio-thumb mb-15 rounded-4 p-relative fix d-block">
+                                        <img class="w-100 scale-img-from-to oct-feature-img" data-value-1="1.5" data-value-2="1" src="/images/blog/whatsapp-business-app-api-or-ai-agent.webp" alt="">
                                         <div class="alt-portfolio-btn start-0 end-0 mx-4">
                                             <div class="content">
-                                                <span class="bg-transparent text-uppercase border px-3 py-1 rounded-pill text-white fz-font-label">Web Design</span>
-                                                <h2 class="h4 fw-600 text-white mb-0 mt-20">How to Choose a Web Design Agency in Antwerp (Checklist)</h2>
-                                                <p class="text-white fz-font-lg mb-0 mt-10 text-truncate-3 des">What to ask, what a good quote should contain and the red flags to watch for before you hire a web design agency in Antwerp.</p>
+                                                <span class="bg-transparent text-uppercase border px-3 py-1 rounded-pill text-white fz-font-label">AI</span>
+                                                <h2 class="h4 fw-600 text-white mb-0 mt-20">WhatsApp for Business: Free App, API or AI Agent?</h2>
+                                                <p class="text-white fz-font-lg mb-0 mt-10 text-truncate-3 des">Your customers already message you on WhatsApp. Here is when the free app is enough, when it breaks, and what Meta charges since October 2026.</p>
                                             </div>
                                         </div>
                                     </a>
                                 </div>
                             </div><div class="blog-card col-lg-4 col-md-6 col-12 mb-30">
+    <div class="blog-card__thumb hover-effect-1">
+        <a href="/blog/website-subsidies-belgium.html" class="blog-card__img-link" tabindex="-1" aria-hidden="true">
+            <img src="/images/blog/website-subsidies-belgium.webp" class="blog-card__img22" alt="" loading="lazy">
+        </a>
+    </div>
+    <div class="blog-card__content">
+        <h2 class=" h6 blog-card__title">
+            <a href="/blog/website-subsidies-belgium.html" class="blog-card__title-link">Website Subsidies in Belgium: What&#x27;s Really Left for 2027</a>
+        </h2>
+        <p class="neutral-500 fz-font-md mt-2 mb-2">The kmo-portefeuille is closing and Wallonia cut its digital voucher. Here is what a small business can still get towards a website, region by region.</p>
+        <p class="blog-card__meta">
+            <span class="blog-card__meta-text">Funding </span>
+            <span class="blog-card__meta-text"> – 4 min read</span>
+        </p>
+    </div>
+</div><div class="blog-card col-lg-4 col-md-6 col-12 mb-30">
+    <div class="blog-card__thumb hover-effect-1">
+        <a href="/blog/how-much-does-an-app-cost-in-belgium.html" class="blog-card__img-link" tabindex="-1" aria-hidden="true">
+            <img src="/images/blog/how-much-does-an-app-cost-in-belgium.webp" class="blog-card__img22" alt="" loading="lazy">
+        </a>
+    </div>
+    <div class="blog-card__content">
+        <h2 class=" h6 blog-card__title">
+            <a href="/blog/how-much-does-an-app-cost-in-belgium.html" class="blog-card__title-link">How Much Does It Cost to Build an App in Belgium?</a>
+        </h2>
+        <p class="neutral-500 fz-font-md mt-2 mb-2">Published prices in Belgium run from a few thousand euros to well over €100,000. Here is what explains the gap and how to stay at the sensible end.</p>
+        <p class="blog-card__meta">
+            <span class="blog-card__meta-text">Pricing </span>
+            <span class="blog-card__meta-text"> – 4 min read</span>
+        </p>
+    </div>
+</div><div class="blog-card col-lg-4 col-md-6 col-12 mb-30">
+    <div class="blog-card__thumb hover-effect-1">
+        <a href="/blog/get-your-business-found-in-chatgpt-and-google-ai.html" class="blog-card__img-link" tabindex="-1" aria-hidden="true">
+            <img src="/images/blog/get-your-business-found-in-chatgpt-and-google-ai.webp" class="blog-card__img22" alt="" loading="lazy">
+        </a>
+    </div>
+    <div class="blog-card__content">
+        <h2 class=" h6 blog-card__title">
+            <a href="/blog/get-your-business-found-in-chatgpt-and-google-ai.html" class="blog-card__title-link">How to Get Your Business Found in ChatGPT and Google AI</a>
+        </h2>
+        <p class="neutral-500 fz-font-md mt-2 mb-2">People now ask an AI which plumber, dentist or agency to call. Here is what Google and OpenAI say about showing up, and what you can safely ignore.</p>
+        <p class="blog-card__meta">
+            <span class="blog-card__meta-text">SEO </span>
+            <span class="blog-card__meta-text"> – 4 min read</span>
+        </p>
+    </div>
+</div><div class="blog-card col-lg-4 col-md-6 col-12 mb-30">
+    <div class="blog-card__thumb hover-effect-1">
+        <a href="/blog/business-not-showing-on-google-maps.html" class="blog-card__img-link" tabindex="-1" aria-hidden="true">
+            <img src="/images/blog/business-not-showing-on-google-maps.webp" class="blog-card__img22" alt="" loading="lazy">
+        </a>
+    </div>
+    <div class="blog-card__content">
+        <h2 class=" h6 blog-card__title">
+            <a href="/blog/business-not-showing-on-google-maps.html" class="blog-card__title-link">Why Your Business Isn&#x27;t Showing on Google Maps (and How to Fix It)</a>
+        </h2>
+        <p class="neutral-500 fz-font-md mt-2 mb-2">You search for your own trade in your own street and three competitors come up. Eight causes you can check yourself this afternoon.</p>
+        <p class="blog-card__meta">
+            <span class="blog-card__meta-text">Local SEO </span>
+            <span class="blog-card__meta-text"> – 4 min read</span>
+        </p>
+    </div>
+</div><div class="blog-card col-lg-4 col-md-6 col-12 mb-30">
+    <div class="blog-card__thumb hover-effect-1">
+        <a href="/blog/how-to-choose-a-web-design-agency-in-antwerp.html" class="blog-card__img-link" tabindex="-1" aria-hidden="true">
+            <img src="/images/mockups/real-estate-horizon.webp" class="blog-card__img22" alt="" loading="lazy">
+        </a>
+    </div>
+    <div class="blog-card__content">
+        <h2 class=" h6 blog-card__title">
+            <a href="/blog/how-to-choose-a-web-design-agency-in-antwerp.html" class="blog-card__title-link">How to Choose a Web Design Agency in Antwerp (Checklist)</a>
+        </h2>
+        <p class="neutral-500 fz-font-md mt-2 mb-2">What to ask, what a good quote should contain and the red flags to watch for before you hire a web design agency in Antwerp.</p>
+        <p class="blog-card__meta">
+            <span class="blog-card__meta-text">Web Design </span>
+            <span class="blog-card__meta-text"> – 7 min read</span>
+        </p>
+    </div>
+</div><div class="blog-card col-lg-4 col-md-6 col-12 mb-30">
     <div class="blog-card__thumb hover-effect-1">
         <a href="/blog/ai-chatbot-vs-ai-agent.html" class="blog-card__img-link" tabindex="-1" aria-hidden="true">
             <img src="/images/services/ai-agents.webp" class="blog-card__img22" alt="" loading="lazy">

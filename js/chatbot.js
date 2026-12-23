@@ -1,364 +1,194 @@
-// Safira AI chatbot (moved out of index.html for the Orisa redesign)
-  $(document).ready(function() {
-    // Chatbot variables
-    let chatState = {
-      step: 'name',
-      data: {
-        name: '',
-        company: '',
-        businessType: '',
-        need: '',
-        websiteType: '',
-        email: ''
-      }
-    };
+// Safira, the AI assistant. Answers come from Claude through OCT HQ (src/site-assistant.js in the oct-hq repo),
+// which also saves the lead. If that server can't be reached, contact details still go to the team by email (Formspree).
+(function () {
+  const API = /^(localhost|127\.)/.test(location.hostname) ? localStorage.getItem("safira-api") || "http://localhost:5610/api/public/assistant" : "https://oct-hq.eu/api/public/assistant";
+  const FORM = "https://formspree.io/f/xovnyjve";
+  const KEY = "safira-chat";
+  const TEXT = {
+    en: {
+      hello: "Hi, I'm Safira, OptimaCoreTech's AI assistant. What would help your business most right now?",
+      options: ["I need a website", "I need an app", "Answer my customers 24/7", "What does it cost?"],
+      teaser: "Need a website, an app or an AI agent? Ask me anything.",
+      note: "AI assistant. We only use what you share to answer you.",
+      placeholder: "Type your message...", listening: "Listening... Speak now",
+      offline: "I can't connect right now. Leave your email or phone number and the team will get back to you, or WhatsApp us on +32 465 856 075.",
+      saved: "Thanks, the team has your details and will get back to you, usually within one business day.",
+    },
+    nl: {
+      hello: "Hoi, ik ben Safira, de AI-assistent van OptimaCoreTech. Wat zou je zaak nu het meest vooruithelpen?",
+      options: ["Ik wil een website", "Ik wil een app", "Mijn klanten 24/7 antwoorden", "Wat kost het?"],
+      teaser: "Website, app of AI-agent nodig? Vraag het me gerust.",
+      note: "AI-assistent. We gebruiken je gegevens alleen om je te antwoorden.",
+      placeholder: "Typ je bericht...", listening: "Ik luister...",
+      offline: "Ik krijg nu geen verbinding. Laat je e-mailadres of telefoonnummer achter en het team neemt contact op, of stuur een WhatsApp naar +32 465 856 075.",
+      saved: "Bedankt, het team heeft je gegevens en neemt contact met je op, meestal binnen één werkdag.",
+    },
+    fr: {
+      hello: "Bonjour, je suis Safira, l'assistante IA d'OptimaCoreTech. Qu'est-ce qui aiderait le plus votre entreprise en ce moment ?",
+      options: ["Je veux un site web", "Je veux une application", "Répondre à mes clients 24h/24", "Combien ça coûte ?"],
+      teaser: "Besoin d'un site, d'une app ou d'un agent IA ? Posez-moi vos questions.",
+      note: "Assistante IA. Vos données servent uniquement à vous répondre.",
+      placeholder: "Votre message...", listening: "Je vous écoute...",
+      offline: "Je n'arrive pas à me connecter. Laissez votre e-mail ou votre numéro et l'équipe vous recontacte, ou écrivez-nous sur WhatsApp au +32 465 856 075.",
+      saved: "Merci, l'équipe a bien vos coordonnées et vous répondra, en général sous un jour ouvrable.",
+    },
+  };
 
-    // Voice recognition variables
-    let recognition = null;
-    let isListening = false;
+  function start() {
+    const $ = (s) => document.querySelector(s);
+    const button = $(".chatbot-button"), win = $(".chatbot-window"), log = $("#chatbot-messages"), input = $("#chatbot-input"),
+      send = $("#chatbot-send"), mic = $("#voice-input"), feedback = $("#voice-feedback"), teaser = $(".chatbot-teaser");
+    if (!button || !win || !log || !input) return;
 
-    // Check if browser supports speech recognition
-    if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
-      recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
-      recognition.continuous = false;
-      recognition.interimResults = true;
-      recognition.lang = 'en-US';
+    const pageLang = document.documentElement.lang.slice(0, 2), browserLang = navigator.language || "en";
+    const lang = pageLang === "nl" ? "nl" : TEXT[browserLang.slice(0, 2)] ? browserLang.slice(0, 2) : "en";
+    const T = TEXT[lang];
+    input.placeholder = T.placeholder;
+    $(".chatbot-note").textContent = T.note;
+    feedback.textContent = T.listening;
 
-      recognition.onstart = function() {
-        isListening = true;
-        $('#voice-input').addClass('listening');
-        $('#voice-feedback').fadeIn();
+    // the conversation follows the visitor from page to page (this tab only)
+    let state = { id: null, messages: [], open: false, seen: false };
+    try { state = Object.assign(state, JSON.parse(sessionStorage.getItem(KEY)) || {}); } catch (e) { /* private mode */ }
+    const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* private mode */ } };
+    let busy = false;
+
+    // ---------------------------------------------------------------- messages
+    const down = () => { log.scrollTop = log.scrollHeight; };
+    function draw(text, who) {
+      const el = document.createElement("div");
+      el.className = who === "bot" ? "message bot-message" : "message user-message";   // full names, or the CSS clean-up drops them
+      if (who === "bot") {
+        // text only, with web addresses turned into links
+        text.split(/(https?:\/\/[^\s<>"]+)/).forEach((part, i) => {
+          if (i % 2 === 0) return el.append(part);
+          const tail = (part.match(/[.,;:!?)]+$/) || [""])[0], url = tail ? part.slice(0, -tail.length) : part, a = document.createElement("a");
+          a.href = url;
+          a.textContent = url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+          if (!/^https:\/\/(www\.)?optimacoretech\.com(\/|$)/.test(url)) { a.target = "_blank"; a.rel = "noopener"; }
+          el.append(a, tail);
+        });
+      } else el.textContent = text;
+      log.append(el);
+      down();
+    }
+    function add(text, who) { state.messages.push({ who, text }); state.messages = state.messages.slice(-80); save(); draw(text, who); }
+    function options() {
+      const box = document.createElement("div");
+      box.className = "options-container";
+      T.options.forEach((label) => {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "option-button"; b.textContent = label;
+        b.addEventListener("click", () => ask(label));
+        box.append(b);
+      });
+      log.append(box);
+    }
+    function typing() {
+      const el = document.createElement("div");
+      el.className = "typing-indicator";
+      el.innerHTML = '<div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>';
+      log.append(el); down();
+      return el;
+    }
+    function render() {
+      log.textContent = "";
+      draw(T.hello, "bot");
+      if (!state.messages.length) options();
+      state.messages.forEach((m) => draw(m.text, m.who));
+    }
+
+    // ---------------------------------------------------------------- talking to Safira
+    async function ask(text) {
+      text = text.trim();
+      if (!text || busy) return;
+      busy = true; send.disabled = true;
+      log.querySelectorAll(".options-container").forEach((e) => e.remove());
+      add(text, "user");
+      const dots = typing(), t0 = Date.now(), ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 60000);
+      let reply = "";
+      try {
+        const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, signal: ctl.signal,
+          body: JSON.stringify({ chat_id: state.id, message: text, page: location.pathname, lang: pageLang === "nl" ? "nl-BE" : browserLang }) });
+        const data = await r.json();
+        if (data.chat_id) state.id = data.chat_id;
+        reply = data.reply || "";
+        if (data.lead && !state.lead) { state.lead = true; track(); }
+      } catch (e) { /* handled below */ }
+      clearTimeout(timer);
+      if (!reply) reply = (await emailLead()) ? T.saved : T.offline;
+      const wait = 600 - (Date.now() - t0);
+      if (wait > 0) await new Promise((ok) => setTimeout(ok, wait));
+      dots.remove();
+      add(reply, "bot");
+      busy = false; send.disabled = false;
+    }
+    // server unreachable: a message with an email address or phone number still reaches the team
+    async function emailLead() {
+      const said = state.messages.filter((m) => m.who === "user").map((m) => m.text), all = said.join("\n");
+      const email = (all.match(/[^\s@]+@[^\s@]+\.[a-z]{2,}/i) || [""])[0], phone = (all.match(/(?:\+|\b0)\d(?:[\s./()-]{0,3}\d){7,13}/) || [""])[0];
+      if (!email && !phone) return false;
+      try {
+        const r = await fetch(FORM, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ _subject: "New lead from Safira (website chat)", email: email || undefined, phone, message: all }) });
+        return r.ok;
+      } catch (e) { return false; }
+    }
+    function track() {
+      if (typeof window.gtag === "function") window.gtag("event", "generate_lead", { method: "Safira" });
+      else if (Array.isArray(window.dataLayer)) window.dataLayer.push({ event: "generate_lead", method: "Safira" });
+    }
+
+    // ---------------------------------------------------------------- open and close
+    function open(focus) {
+      win.classList.add("active"); button.classList.add("active", "seen"); button.setAttribute("aria-expanded", "true");
+      teaser.hidden = true; state.open = true; state.seen = true; save(); down();
+      if (focus) input.focus();
+    }
+    function close() {
+      win.classList.remove("active"); button.classList.remove("active"); button.setAttribute("aria-expanded", "false");
+      state.open = false; save(); stopVoice();
+    }
+    button.addEventListener("click", () => (win.classList.contains("active") ? close() : open(true)));
+    $(".chatbot-close").addEventListener("click", () => { close(); button.focus(); });
+    win.addEventListener("keydown", (e) => { if (e.key === "Escape") { close(); button.focus(); } });
+    const submit = () => { if (busy) return; const v = input.value; input.value = ""; ask(v); };
+    send.addEventListener("click", submit);
+    input.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); submit(); } });
+    // other pages and buttons can open the chat: <a href="#chat"> or [data-open-chat]
+    document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest('[data-open-chat], a[href="#chat"]'); if (a) { e.preventDefault(); open(true); } });
+
+    // ---------------------------------------------------------------- voice input
+    const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let rec = null, listening = false;
+    if (Speech) {
+      rec = new Speech();
+      rec.interimResults = true;
+      rec.lang = { nl: "nl-BE", fr: "fr-BE" }[lang] || "en-US";
+      rec.onstart = () => { listening = true; mic.classList.add("listening"); feedback.style.display = "block"; };
+      rec.onresult = (e) => {
+        input.value = Array.from(e.results).map((r) => r[0].transcript).join("");
+        if (e.results[e.results.length - 1].isFinal) setTimeout(submit, 400);
       };
+      rec.onerror = rec.onend = () => { listening = false; mic.classList.remove("listening"); feedback.style.display = "none"; };
+      mic.addEventListener("click", () => { if (listening) rec.stop(); else try { rec.start(); } catch (e) { /* already starting */ } });
+    } else mic.style.display = "none";
+    function stopVoice() { if (rec && listening) rec.stop(); }
 
-      recognition.onresult = function(event) {
-        let interimTranscript = '';
-        let finalTranscript = '';
-
-        for (let i = event.resultIndex; i < event.results.length; i++) {
-          if (event.results[i].isFinal) {
-            finalTranscript += event.results[i][0].transcript;
-          } else {
-            interimTranscript += event.results[i][0].transcript;
-          }
-        }
-
-        $('#chatbot-input').val(finalTranscript || interimTranscript);
-
-        if (finalTranscript) {
-          setTimeout(() => {
-            sendMessage();
-          }, 500);
-        }
-      };
-
-      recognition.onerror = function(event) {
-        console.error('Speech recognition error', event.error);
-        stopVoiceRecognition();
-      };
-
-      recognition.onend = function() {
-        stopVoiceRecognition();
-      };
-    } else {
-      // Browser doesn't support speech recognition
-      $('#voice-input').hide();
-    }
-
-    function startVoiceRecognition() {
-      if (recognition) {
-        try {
-          recognition.start();
-        } catch (error) {
-          console.error('Speech recognition start failed', error);
-        }
-      }
-    }
-
-    function stopVoiceRecognition() {
-      if (recognition) {
-        try {
-          recognition.stop();
-        } catch (error) {
-          console.error('Speech recognition stop failed', error);
-        }
-        isListening = false;
-        $('#voice-input').removeClass('listening');
-        $('#voice-feedback').fadeOut();
-      }
-    }
-
-    // DOM elements
-    const $chatbotButton = $('.chatbot-button');
-    const $chatbotWindow = $('.chatbot-window');
-    const $chatbotClose = $('.chatbot-close');
-    const $chatbotMessages = $('#chatbot-messages');
-    const $chatbotInput = $('#chatbot-input');
-    const $chatbotSend = $('#chatbot-send');
-    const $voiceInput = $('#voice-input');
-
-    // Toggle chat window
-    $chatbotButton.on('click', function() {
-      $chatbotWindow.toggleClass('active');
-      $chatbotButton.toggleClass('active');
-      if ($chatbotWindow.hasClass('active')) {
-        $chatbotInput.focus();
-      }
-    });
-
-    $chatbotClose.on('click', function() {
-      $chatbotWindow.removeClass('active');
-      $chatbotButton.removeClass('active');
-      stopVoiceRecognition();
-    });
-
-    // Voice input handler
-    $voiceInput.on('click', function() {
-      if (isListening) {
-        stopVoiceRecognition();
-      } else {
-        startVoiceRecognition();
-      }
-    });
-
-    // Send message function
-    function sendMessage() {
-      const message = $chatbotInput.val().trim();
-      if (message === '') return;
-
-      // Add user message to chat
-      addMessage(message, 'user');
-      $chatbotInput.val('');
-
-      // Process the message based on current step
-      processUserResponse(message);
-    }
-
-    // Send message on button click
-    $chatbotSend.on('click', sendMessage);
-
-    // Send message on Enter key
-    $chatbotInput.on('keypress', function(e) {
-      if (e.which === 13) {
-        sendMessage();
-      }
-    });
-
-    // Add message to chat
-    function addMessage(text, type) {
-      const now = new Date();
-      const time = now.getHours() + ':' + (now.getMinutes() < 10 ? '0' : '') + now.getMinutes();
-
-      const messageElement = $('<div>').addClass('message').addClass(type + '-message').text(text);
-      messageElement.append($('<div>').addClass('message-time').text(time));
-
-      $chatbotMessages.append(messageElement);
-      $chatbotMessages.scrollTop($chatbotMessages[0].scrollHeight);
-    }
-
-    // Add typing indicator
-    function showTypingIndicator() {
-      const typingElement = $('<div>').addClass('typing-indicator');
-      typingElement.append($('<div>').addClass('typing-dot'));
-      typingElement.append($('<div>').addClass('typing-dot'));
-      typingElement.append($('<div>').addClass('typing-dot'));
-      $chatbotMessages.append(typingElement);
-      $chatbotMessages.scrollTop($chatbotMessages[0].scrollHeight);
-      return typingElement;
-    }
-
-    // Remove typing indicator
-    function removeTypingIndicator(typingElement) {
-      typingElement.remove();
-    }
-
-    // Process user response based on current step
-    function processUserResponse(response) {
-      switch(chatState.step) {
-        case 'name':
-          chatState.data.name = response;
-          chatState.step = 'company';
-          setTimeout(function() {
-            const typingElement = showTypingIndicator();
-            setTimeout(function() {
-              removeTypingIndicator(typingElement);
-              addMessage(`Nice to meet you, ${response}! What's your company name?`, 'bot');
-            }, 1000);
-          }, 500);
-          break;
-
-        case 'company':
-          chatState.data.company = response;
-          chatState.step = 'businessType';
-          setTimeout(function() {
-            const typingElement = showTypingIndicator();
-            setTimeout(function() {
-              removeTypingIndicator(typingElement);
-              addMessage('Great! What kind of business does your company do?', 'bot');
-            }, 1000);
-          }, 500);
-          break;
-
-        case 'businessType':
-          chatState.data.businessType = response;
-          chatState.step = 'need';
-          setTimeout(function() {
-            const typingElement = showTypingIndicator();
-            setTimeout(function() {
-              removeTypingIndicator(typingElement);
-              addMessage('Thanks! How can we help you today?', 'bot');
-              // Add quick options
-              const optionsContainer = $('<div>').addClass('options-container');
-              optionsContainer.append($('<button>').addClass('option-button').text('Website Development'));
-              optionsContainer.append($('<button>').addClass('option-button').text('Mobile App'));
-              optionsContainer.append($('<button>').addClass('option-button').text('IT Consulting'));
-              optionsContainer.append($('<button>').addClass('option-button').text('Other'));
-
-              const messageElement = $('<div>').addClass('message bot-message');
-              messageElement.append('You can choose one of these options or describe your needs:');
-              messageElement.append(optionsContainer);
-              $chatbotMessages.append(messageElement);
-              $chatbotMessages.scrollTop($chatbotMessages[0].scrollHeight);
-
-              // Add event listeners to option buttons
-              $('.option-button').on('click', function() {
-                $chatbotInput.val($(this).text());
-                sendMessage();
-              });
-            }, 1000);
-          }, 500);
-          break;
-
-        case 'need':
-          chatState.data.need = response;
-          if (response.toLowerCase().includes('website')) {
-            chatState.step = 'websiteType';
-            setTimeout(function() {
-              const typingElement = showTypingIndicator();
-              setTimeout(function() {
-                removeTypingIndicator(typingElement);
-                addMessage('What type of website are you looking for?', 'bot');
-                // Add website type options
-                const optionsContainer = $('<div>').addClass('options-container');
-                optionsContainer.append($('<button>').addClass('option-button').text('Static Website'));
-                optionsContainer.append($('<button>').addClass('option-button').text('Landing Page'));
-                optionsContainer.append($('<button>').addClass('option-button').text('E-commerce'));
-                optionsContainer.append($('<button>').addClass('option-button').text('Web Application'));
-
-                const messageElement = $('<div>').addClass('message bot-message');
-                messageElement.append(optionsContainer);
-                $chatbotMessages.append(messageElement);
-                $chatbotMessages.scrollTop($chatbotMessages[0].scrollHeight);
-
-                // Add event listeners to option buttons
-                $('.option-button').on('click', function() {
-                  $chatbotInput.val($(this).text());
-                  sendMessage();
-                });
-              }, 1000);
-            }, 500);
-          } else {
-            chatState.step = 'email';
-            setTimeout(function() {
-              const typingElement = showTypingIndicator();
-              setTimeout(function() {
-                removeTypingIndicator(typingElement);
-                addMessage('Thanks for sharing! Could you please provide your email address so our team can contact you?', 'bot');
-              }, 1000);
-            }, 500);
-          }
-          break;
-
-        case 'websiteType':
-          chatState.data.websiteType = response;
-          chatState.step = 'email';
-          setTimeout(function() {
-            const typingElement = showTypingIndicator();
-            setTimeout(function() {
-              removeTypingIndicator(typingElement);
-              addMessage('Perfect! Lastly, could you please provide your email address so our team can contact you with a tailored proposal?', 'bot');
-            }, 1000);
-          }, 500);
-          break;
-
-        case 'email':
-          // Simple email validation
-          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-          if (emailRegex.test(response)) {
-            chatState.data.email = response;
-
-            // Submit the data to Formspree
-            submitToFormspree();
-
-            setTimeout(function() {
-              const typingElement = showTypingIndicator();
-              setTimeout(function() {
-                removeTypingIndicator(typingElement);
-                addMessage('Thank you! Our team will contact you shortly. Is there anything else I can help you with?', 'bot');
-                chatState.step = 'completed';
-              }, 1000);
-            }, 500);
-          } else {
-            setTimeout(function() {
-              const typingElement = showTypingIndicator();
-              setTimeout(function() {
-                removeTypingIndicator(typingElement);
-                addMessage('That doesn\'t look like a valid email address. Please provide a valid email.', 'bot');
-              }, 1000);
-            }, 500);
-          }
-          break;
-
-        case 'completed':
-          // Handle any follow-up questions
-          setTimeout(function() {
-            const typingElement = showTypingIndicator();
-            setTimeout(function() {
-              removeTypingIndicator(typingElement);
-              addMessage('I\'m here if you need anything else!', 'bot');
-            }, 1000);
-          }, 500);
-          break;
-      }
-    }
-
-    // Submit data to Formspree
-    function submitToFormspree() {
-      // Replace with your actual Formspree endpoint
-      const formspreeEndpoint = "https://formspree.io/f/xovnyjve";
-
-      // Create form data
-      const formData = new FormData();
-      formData.append('name', chatState.data.name);
-      formData.append('company', chatState.data.company);
-      formData.append('businessType', chatState.data.businessType);
-      formData.append('need', chatState.data.need);
-      formData.append('websiteType', chatState.data.websiteType);
-      formData.append('email', chatState.data.email);
-      formData.append('_subject', 'New lead from Safira chatbot');
-
-      // Submit using fetch
-      fetch(formspreeEndpoint, {
-        method: 'POST',
-        body: formData,
-        headers: {
-          'Accept': 'application/json'
-        }
-      })
-              .then(response => {
-                if (response.ok) {
-                  console.log('Form submitted successfully');
-                } else {
-                  console.error('Form submission error');
-                }
-              })
-              .catch(error => {
-                console.error('Error:', error);
-              });
-    }
-
-    // Auto-open chatbot after 5 seconds
-    setTimeout(function() {
-      $chatbotWindow.addClass('active');
-      $chatbotButton.addClass('active');
+    // ---------------------------------------------------------------- first impression
+    render();
+    const phone = window.matchMedia("(max-width: 767px)").matches;
+    if (state.seen) button.classList.add("seen");
+    if (state.open && !phone) open(false);
+    else if (!state.seen) setTimeout(() => {
+      if (state.seen) return;
+      if (!phone) return open(false);
+      // on a phone the open chat would cover the page, so a small bubble invites instead
+      teaser.querySelector(".chatbot-teaser-text").textContent = T.teaser;
+      teaser.hidden = false;
     }, 5000);
-  });
+    teaser.querySelector(".chatbot-teaser-text").addEventListener("click", () => open(true));
+    teaser.querySelector(".chatbot-teaser-close").addEventListener("click", () => { teaser.hidden = true; state.seen = true; save(); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();

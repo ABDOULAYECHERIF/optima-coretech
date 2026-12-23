@@ -32,7 +32,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,100..1000&display=swap">
-    <link rel="stylesheet" href="/assets/css/site.min.css?v=173b7717">
+    <link rel="stylesheet" href="/assets/css/site.min.css?v=62fcdea0">
   <script>function initApollo(){var n=Math.random().toString(36).substring(7),o=document.createElement("script");
   o.src="https://assets.apollo.io/micro/website-tracker/tracker.iife.js?nocache="+n,o.async=!0,o.defer=!0,
           o.onload=function(){window.trackingFunctions.onLoad({appId:"685d1a9a99a403000dbbd19d"})},
@@ -41,54 +41,48 @@
 
 <body class="at-magic-cursor bg-neutral-50">
 <div class="chatbot-container">
-  <div class="chatbot-button">
-    <i class="fas fa-robot"></i>
-    <div class="chatbot-notification">1</div>
+  <div class="chatbot-teaser" hidden>
+    <button type="button" class="chatbot-teaser-text"></button>
+    <button type="button" class="chatbot-teaser-close" aria-label="Close"><i class="fas fa-times"></i></button>
   </div>
 
-  <div class="chatbot-window">
+  <button type="button" class="chatbot-button" aria-label="Chat with Safira, our AI assistant" aria-expanded="false" aria-controls="chatbot-window">
+    <i class="fas fa-robot"></i>
+    <span class="chatbot-notification" aria-hidden="true">1</span>
+  </button>
+
+  <div class="chatbot-window" id="chatbot-window" role="dialog" aria-label="Safira, AI assistant">
     <div class="chatbot-header">
       <div class="chatbot-header-info">
         <div class="chatbot-avatar">
-          <img loading="lazy" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPGNpcmNsZSBjeD0iNTAiIGN5PSI1MCIgcj0iNDUiIGZpbGw9IiM2ZThlZmIiLz4KICA8cGF0aCBkPSJNMzAgNDBIMzVWMzVINDBWNDBINDBWNDVIMzVWNTBIMzBWNDVIMjVWNDBIMzBaIiBmaWxsPSJ3aGl0ZSIvPgogIDxwYXRoIGQ9Ik02NSA0MEg3MFY0NUg3NVY1MEg3MFY1NUg2NVY1MEg2MFY0NUg2NVY0MFoiIGZpbGw9IndoaXRlIi8+CiAgPGNpcmNsZSBjeD0iNTAiIGN5PSI3MCIgcj0iMTAiIGZpbGw9IndoaXRlIi8+Cjwvc3ZnPg==" alt="Safira AI">
+          <img loading="lazy" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPGNpcmNsZSBjeD0iNTAiIGN5PSI1MCIgcj0iNDUiIGZpbGw9IiM2ZThlZmIiLz4KICA8cGF0aCBkPSJNMzAgNDBIMzVWMzVINDBWNDBINDBWNDVIMzVWNTBIMzBWNDVIMjVWNDBIMzBaIiBmaWxsPSJ3aGl0ZSIvPgogIDxwYXRoIGQ9Ik02NSA0MEg3MFY0NUg3NVY1MEg3MFY1NUg2NVY1MEg2MFY0NUg2NVY0MFoiIGZpbGw9IndoaXRlIi8+CiAgPGNpcmNsZSBjeD0iNTAiIGN5PSI3MCIgcj0iMTAiIGZpbGw9IndoaXRlIi8+Cjwvc3ZnPg==" alt="">
         </div>
         <div>
-          <div class="chatbot-title">Safira AI <div class="online-indicator"></div></div>
-          <div class="chatbot-subtitle">Digital Assistant • Online</div>
+          <div class="chatbot-title">Safira <div class="online-indicator"></div></div>
+          <div class="chatbot-subtitle">AI assistant, OptimaCoreTech</div>
         </div>
       </div>
-      <button class="chatbot-close">
+      <button type="button" class="chatbot-close" aria-label="Close chat">
         <i class="fas fa-times"></i>
       </button>
     </div>
 
-    <div class="chatbot-body" id="chatbot-messages">
-      <div class="message bot-message">
-        Hi there! 👋 I'm Safira, your AI assistant from OptimaCoreTech. How can I help you today?
-        <div class="message-time">Just now</div>
-      </div>
-      <div class="message bot-message">
-        Before we begin, may I know your name?
-        <div class="message-time">Just now</div>
-      </div>
-    </div>
+    <div class="chatbot-body" id="chatbot-messages" role="log" aria-live="polite"></div>
 
-    <div class="voice-feedback" id="voice-feedback">
-      Listening... Speak now
-    </div>
+    <div class="voice-feedback" id="voice-feedback"></div>
 
     <div class="chatbot-input-area">
-      <input type="text" class="chatbot-input" placeholder="Type your message..." id="chatbot-input">
-      <button class="voice-input" id="voice-input">
+      <input type="text" class="chatbot-input" placeholder="Type your message..." aria-label="Type your message..." id="chatbot-input" maxlength="1200" autocomplete="off" enterkeyhint="send">
+      <button type="button" class="voice-input" id="voice-input" aria-label="Speak">
         <i class="fas fa-microphone"></i>
       </button>
-      <button class="chatbot-send" id="chatbot-send">
+      <button type="button" class="chatbot-send" id="chatbot-send" aria-label="Send">
         <i class="fas fa-paper-plane"></i>
       </button>
     </div>
+    <div class="chatbot-note"></div>
   </div>
 </div>
-
 
 
     <!--search-form-start -->
@@ -1385,6 +1379,40 @@
                             <!-- prettier-ignore -->
                             <div class="blog-card col-lg-3 col-md-6 col-12 mb-30" data-category="@@category">
                                 <div class="blog-card__thumb hover-effect-1">
+                                    <a href="blog/whatsapp-business-app-api-or-ai-agent.html" class="blog-card__img-link">
+                                        <img src="images/blog/whatsapp-business-app-api-or-ai-agent.webp" class="blog-card__img22" alt="WhatsApp for Business: Free App, API or AI Agent?" loading="lazy">
+                                    </a>
+                                </div>
+                                <div class="blog-card__content">
+                                    <h3 class=" h6 blog-card__title">
+                                        <a href="blog/whatsapp-business-app-api-or-ai-agent.html" class="blog-card__title-link">WhatsApp for Business: Free App, API or AI Agent?</a>
+                                    </h3>
+                                    <p class="blog-card__meta">
+                                        <span class="blog-card__meta-text">By </span>
+                                        <a href="about-us.html" class="blog-card__author">OptimaCoreTech</a>
+                                        <span class="blog-card__meta-text"> – December 23, 2026</span>
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="blog-card col-lg-3 col-md-6 col-12 mb-30" data-category="@@category">
+                                <div class="blog-card__thumb hover-effect-1">
+                                    <a href="blog/website-subsidies-belgium.html" class="blog-card__img-link">
+                                        <img src="images/blog/website-subsidies-belgium.webp" class="blog-card__img22" alt="Website Subsidies in Belgium: What&#x27;s Really Left for 2027" loading="lazy">
+                                    </a>
+                                </div>
+                                <div class="blog-card__content">
+                                    <h3 class=" h6 blog-card__title">
+                                        <a href="blog/website-subsidies-belgium.html" class="blog-card__title-link">Website Subsidies in Belgium: What&#x27;s Really Left for 2027</a>
+                                    </h3>
+                                    <p class="blog-card__meta">
+                                        <span class="blog-card__meta-text">By </span>
+                                        <a href="about-us.html" class="blog-card__author">OptimaCoreTech</a>
+                                        <span class="blog-card__meta-text"> – December 23, 2026</span>
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="blog-card col-lg-3 col-md-6 col-12 mb-30" data-category="@@category">
+                                <div class="blog-card__thumb hover-effect-1">
                                     <a href="blog/how-much-does-a-website-cost-in-belgium.html" class="blog-card__img-link">
                                         <img src="assets/imgs/pages/img-157.webp" class="blog-card__img22" alt="How Much Does a Website Cost in Belgium in 2026?" loading="lazy">
                                     </a>
@@ -1409,40 +1437,6 @@
                                 <div class="blog-card__content">
                                     <h3 class=" h6 blog-card__title">
                                         <a href="blog/ai-receptionist-for-small-business.html" class="blog-card__title-link">AI Receptionist for Small Business: What It Is and Is It Worth It?</a>
-                                    </h3>
-                                    <p class="blog-card__meta">
-                                        <span class="blog-card__meta-text">By </span>
-                                        <a href="about-us.html" class="blog-card__author">OptimaCoreTech</a>
-                                        <span class="blog-card__meta-text"> – October 2, 2026</span>
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="blog-card col-lg-3 col-md-6 col-12 mb-30" data-category="@@category">
-                                <div class="blog-card__thumb hover-effect-1">
-                                    <a href="blog/app-or-website-which-does-my-business-need.html" class="blog-card__img-link">
-                                        <img src="assets/imgs/pages/img-160.webp" class="blog-card__img22" alt="App or Website: Which Does Your Business Need?" loading="lazy">
-                                    </a>
-                                </div>
-                                <div class="blog-card__content">
-                                    <h3 class=" h6 blog-card__title">
-                                        <a href="blog/app-or-website-which-does-my-business-need.html" class="blog-card__title-link">App or Website: Which Does Your Business Need?</a>
-                                    </h3>
-                                    <p class="blog-card__meta">
-                                        <span class="blog-card__meta-text">By </span>
-                                        <a href="about-us.html" class="blog-card__author">OptimaCoreTech</a>
-                                        <span class="blog-card__meta-text"> – October 2, 2026</span>
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="blog-card col-lg-3 col-md-6 col-12 mb-30" data-category="@@category">
-                                <div class="blog-card__thumb hover-effect-1">
-                                    <a href="blog/signs-your-website-is-losing-customers.html" class="blog-card__img-link">
-                                        <img src="assets/imgs/pages/img-159.webp" class="blog-card__img22" alt="7 Signs Your Website Is Losing You Customers" loading="lazy">
-                                    </a>
-                                </div>
-                                <div class="blog-card__content">
-                                    <h3 class=" h6 blog-card__title">
-                                        <a href="blog/signs-your-website-is-losing-customers.html" class="blog-card__title-link">7 Signs Your Website Is Losing You Customers</a>
                                     </h3>
                                     <p class="blog-card__meta">
                                         <span class="blog-card__meta-text">By </span>
