@@ -2,7 +2,7 @@
 
 > OptimaCoreTech is a web design, app development and AI agent studio based in Antwerp, Belgium. It builds fast, SEO-ready websites, iOS and Android apps, and AI agents that answer customers, take bookings and capture leads 24/7 for businesses across Belgium. More than 50 businesses have worked with OptimaCoreTech. Every project is quoted individually after a free call.
 
-Source: https://www.optimacoretech.com/ · Generated 2026-12-23
+Source: https://www.optimacoretech.com/ · Generated 2026-12-24
 
 ---
 
@@ -214,13 +214,13 @@ Straight answers on websites, apps and AI: what they cost in Belgium, what you n
 
 ALL ARTICLES
 
-#### WhatsApp for Business: Free App, API or AI Agent?
+#### OptimaCoreTech Is First on F6S's List of Antwerp Software Companies
 
 By
 OptimaCoreTech
-– December 23, 2026
+– December 24, 2026
 
-#### Website Subsidies in Belgium: What's Really Left for 2027
+#### WhatsApp for Business: Free App, API or AI Agent?
 
 By
 OptimaCoreTech
@@ -486,6 +486,11 @@ From our blog
 
 [All articles](https://www.optimacoretech.com/blog/)
 
+#### [OptimaCoreTech Is First on F6S's List of Antwerp Software Companies](https://www.optimacoretech.com/blog/optimacoretech-f6s-top-software-companies-antwerp.html)
+
+Strategy
+– 4 min read
+
 #### [WhatsApp for Business: Free App, API or AI Agent?](https://www.optimacoretech.com/blog/whatsapp-business-app-api-or-ai-agent.html)
 
 AI
@@ -499,11 +504,6 @@ Funding
 #### [How Much Does It Cost to Build an App in Belgium?](https://www.optimacoretech.com/blog/how-much-does-an-app-cost-in-belgium.html)
 
 Pricing
-– 4 min read
-
-#### [How to Get Your Business Found in ChatGPT and Google AI](https://www.optimacoretech.com/blog/get-your-business-found-in-chatgpt-and-google-ai.html)
-
-SEO
 – 4 min read
 
 ### Let's build your project
@@ -613,6 +613,11 @@ From our blog
 
 [All articles](https://www.optimacoretech.com/blog/)
 
+#### [OptimaCoreTech Is First on F6S's List of Antwerp Software Companies](https://www.optimacoretech.com/blog/optimacoretech-f6s-top-software-companies-antwerp.html)
+
+Strategy
+– 4 min read
+
 #### [WhatsApp for Business: Free App, API or AI Agent?](https://www.optimacoretech.com/blog/whatsapp-business-app-api-or-ai-agent.html)
 
 AI
@@ -626,11 +631,6 @@ Funding
 #### [How Much Does It Cost to Build an App in Belgium?](https://www.optimacoretech.com/blog/how-much-does-an-app-cost-in-belgium.html)
 
 Pricing
-– 4 min read
-
-#### [How to Get Your Business Found in ChatGPT and Google AI](https://www.optimacoretech.com/blog/get-your-business-found-in-chatgpt-and-google-ai.html)
-
-SEO
 – 4 min read
 
 ### Let's build your project
@@ -764,6 +764,11 @@ From our blog
 
 [All articles](https://www.optimacoretech.com/blog/)
 
+#### [OptimaCoreTech Is First on F6S's List of Antwerp Software Companies](https://www.optimacoretech.com/blog/optimacoretech-f6s-top-software-companies-antwerp.html)
+
+Strategy
+– 4 min read
+
 #### [WhatsApp for Business: Free App, API or AI Agent?](https://www.optimacoretech.com/blog/whatsapp-business-app-api-or-ai-agent.html)
 
 AI
@@ -777,11 +782,6 @@ Funding
 #### [How Much Does It Cost to Build an App in Belgium?](https://www.optimacoretech.com/blog/how-much-does-an-app-cost-in-belgium.html)
 
 Pricing
-– 4 min read
-
-#### [How to Get Your Business Found in ChatGPT and Google AI](https://www.optimacoretech.com/blog/get-your-business-found-in-chatgpt-and-google-ai.html)
-
-SEO
 – 4 min read
 
 ### Let's build your project
@@ -875,6 +875,11 @@ From our blog
 
 [All articles](https://www.optimacoretech.com/blog/)
 
+#### [OptimaCoreTech Is First on F6S's List of Antwerp Software Companies](https://www.optimacoretech.com/blog/optimacoretech-f6s-top-software-companies-antwerp.html)
+
+Strategy
+– 4 min read
+
 #### [WhatsApp for Business: Free App, API or AI Agent?](https://www.optimacoretech.com/blog/whatsapp-business-app-api-or-ai-agent.html)
 
 AI
@@ -888,11 +893,6 @@ Funding
 #### [How Much Does It Cost to Build an App in Belgium?](https://www.optimacoretech.com/blog/how-much-does-an-app-cost-in-belgium.html)
 
 Pricing
-– 4 min read
-
-#### [How to Get Your Business Found in ChatGPT and Google AI](https://www.optimacoretech.com/blog/get-your-business-found-in-chatgpt-and-google-ai.html)
-
-SEO
 – 4 min read
 
 ### Let's build your project
@@ -1053,9 +1053,16 @@ Blog & Resources
 
 Practical guides on websites, apps, AI agents and getting found on Google.
 
-[AI
-WhatsApp for Business: Free App, API or AI Agent?
-Your customers already message you on WhatsApp. Here is when the free app is enough, when it breaks, and what Meta charges since October 2026.](https://www.optimacoretech.com/blog/whatsapp-business-app-api-or-ai-agent.html)
+[Strategy
+OptimaCoreTech Is First on F6S's List of Antwerp Software Companies
+F6S put us first in its December list of software companies in Antwerp. Here are the eight lists we found ourselves in, including the ones where we're last.](https://www.optimacoretech.com/blog/optimacoretech-f6s-top-software-companies-antwerp.html)
+
+### [WhatsApp for Business: Free App, API or AI Agent?](https://www.optimacoretech.com/blog/whatsapp-business-app-api-or-ai-agent.html)
+
+Your customers already message you on WhatsApp. Here is when the free app is enough, when it breaks, and what Meta charges since October 2026.
+
+AI
+– 4 min read
 
 ### [Website Subsidies in Belgium: What's Really Left for 2027](https://www.optimacoretech.com/blog/website-subsidies-belgium.html)
 
@@ -1157,6 +1164,91 @@ Reading is good, talking is faster. Tell us what you need and we'll send a tailo
 optimacoretech@outlook.com
 
 +32 465 856 075
+
+---
+
+# Top Software Companies in Antwerp: OptimaCoreTech on F6S
+URL: https://www.optimacoretech.com/blog/optimacoretech-f6s-top-software-companies-antwerp.html
+
+F6S lists OptimaCoreTech first among Antwerp software development companies in December 2026, and in seven other lists. See every position and what it means.
+
+Open the [F6S list of top software development companies in Antwerp](https://www.f6s.com/companies/software-development/belgium/antwerpen/co) for December 2026 and the first name you see is ours. We're proud of that. We also think you should know exactly what it says about us, and what it doesn't.
+
+### Eight lists, good and less good
+
+F6S is an online platform where startups and tech companies present themselves, look for funding and join programmes. It publishes lists of top companies by city, country and field. In December 2026 we found ourselves in eight of them:
+
+| F6S list, December 2026 | Our position |
+
+| [Software Development, Antwerp](https://www.f6s.com/companies/software-development/belgium/antwerpen/co) | 1st of 6 |
+
+| [Software Development, Belgium](https://www.f6s.com/companies/software-development/belgium/co) | 6th of 30 |
+
+| [Productivity and CRM, Antwerp](https://www.f6s.com/companies/productivity-crm/belgium/antwerpen/co) | 4th of 6 |
+
+| [Productivity and CRM, Belgium](https://www.f6s.com/companies/productivity-crm/belgium/co) | 11th of 16 |
+
+| [Artificial Intelligence, Antwerp](https://www.f6s.com/companies/artificial-intelligence/belgium/antwerpen/co) | 13th of 16 |
+
+| [Artificial Intelligence, Belgium](https://www.f6s.com/companies/artificial-intelligence/belgium/co) | 64th of 79 |
+
+| [Marketing and Sales, Antwerp](https://www.f6s.com/companies/marketing-sales/belgium/antwerpen/co) | 6th of 6 |
+
+| [Marketing and Sales, Belgium](https://www.f6s.com/companies/marketing-sales/belgium/co) | 23rd of 23 |
+
+Yes, we printed the last places too. We build software, so that's where we'd want to be high. The lists carry the name of the month, so positions can move. If you read this later, click through and check.
+
+### What the first place means
+
+It means that among the Antwerp software companies F6S tracks, we're the first one it shows. It's a listing, not a prize. There was no jury and no ceremony, and F6S doesn't explain on the page how it decides the order.
+
+It also doesn't cover every software company in the city. A brilliant studio in Berchem without an F6S profile simply isn't there. So take it as a sign that we're visible and active, then judge us on our work.
+
+### What we do to be on a software list
+
+Our F6S profile describes the three things we spend our days on:
+
+- Websites and webshops for businesses that want to be found and contacted. Here's [how we approach web design in Antwerp](https://www.optimacoretech.com/web-design-antwerp.html).
+
+- Apps and business platforms, from [iPhone and Android apps](https://www.optimacoretech.com/app-development.html) to the kind of system that holds your customers, projects, quotes and invoices in one place.
+
+- AI agents that answer customers on your website, WhatsApp or phone, take a booking, and pass the conversation to a person when it gets complicated. You can read [what an AI agent does and doesn't do](https://www.optimacoretech.com/ai-agents.html).
+
+### How to use a "top companies" list when you're hiring
+
+Lists are a good place to find names and a poor place to make a decision. Suppose you run a clinic in Ghent and need a booking app. Take three names from a list like this one, then spend twenty minutes on each:
+
+- Open something they built. On your phone, not on their screenshots. Is it fast? Can you find the button you need?
+
+- Ask who owns the result. The domain, the code and the accounts should be yours, and that should be in writing.
+
+- Describe your problem, not your solution. A good studio asks questions back. A weak one sends a price within the hour.
+
+- Ask what they would leave out. If the answer is "nothing", you're talking to a salesperson.
+
+- Find out who you'll talk to after you've signed.
+
+Do this with us as well. If a ready-made tool solves your problem, you don't need custom software, and we'd rather tell you that on the first call.
+
+### Not the only list
+
+We're also in a ranking of AI automation agencies in Antwerp, made by the software company Javo. It publishes its scoring formula, which makes it easier to read. We took that one apart in Dutch: [what the Javo score says about AI agencies in Antwerp](https://www.optimacoretech.com/nl/blog/beste-ai-bureau-antwerpen-javo-ranglijst.html).
+
+Want to put our first place to the test? [Tell us what you want to build](https://www.optimacoretech.com/contact-us.html). The first call is free, and you'll get honest questions before you get a quote.
+
+### Frequently asked questions
+
+#### What is F6S?
+
+F6S is an online platform where startups and tech companies create a profile, look for funding, programmes and staff, and get discounts on software. It also publishes lists of top companies by place and field.
+
+#### Did OptimaCoreTech win an award from F6S?
+
+No. F6S lists us first among the software development companies it tracks in Antwerp in December 2026. It's a position in a list, not an award or a certificate.
+
+#### Can the position on F6S change?
+
+Yes. The lists are dated by month, so a company can move up, move down or disappear. The positions in this article were checked on 24 December 2026.
 
 ---
 
