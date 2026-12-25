@@ -137,6 +137,7 @@
     function track() {
       if (typeof window.gtag === "function") window.gtag("event", "generate_lead", { method: "Safira" });
       else if (Array.isArray(window.dataLayer)) window.dataLayer.push({ event: "generate_lead", method: "Safira" });
+      if (typeof window.octConvert === "function") window.octConvert("lead_created", "Safira");   // consent.js: ad measurement, only after consent
     }
 
     // ---------------------------------------------------------------- open and close
@@ -182,8 +183,8 @@
     if (state.open && !phone) open(false);
     else if (!state.seen) setTimeout(() => {
       if (state.seen) return;
-      if (!phone && !document.querySelector(".sec-1-home-4-wrap")) return open(false);
-      // on a phone, and over the homepage hero, the open chat would cover the page, so a small bubble invites instead
+      if (!phone && !document.querySelector(".sec-1-home-4-wrap, .oct-landing")) return open(false);
+      // on a phone, over the homepage hero and on landing pages (the form sits there), the open chat would cover the page, so a small bubble invites instead
       teaser.querySelector(".chatbot-teaser-text").textContent = T.teaser;
       teaser.hidden = false;
     }, 5000);

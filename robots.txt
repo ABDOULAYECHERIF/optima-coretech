@@ -62,4 +62,7 @@ Allow: /
 User-agent: MistralAI-User
 Allow: /
 
+User-agent: OAI-AdsBot
+Allow: /
+
 Sitemap: https://www.optimacoretech.com/sitemap.xml
